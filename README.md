@@ -281,3 +281,5 @@ Writes from browsers are rejected when the `Origin` header does not match the ho
 ## 12. Credits
 
 Event content, product design and code for BookMySeat — designed & developed by **Shaurya**.
+
+Visual assets: two event photos live in `public/img/` (hero crowd and main-stage band), icons are inline SVG in `src/components/Icons.tsx`, and the 100-seat hall map in `src/components/SeatMap.tsx` is drawn from the live seat counts.

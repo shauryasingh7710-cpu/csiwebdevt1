@@ -95,6 +95,15 @@ export default function TicketPage({ id }: { id: string }) {
         </div>
 
         <article className={`ticket-stub ${booking.checkedInAt ? 'ticket-used' : ''}`}>
+          <div className="stub-cover">
+            <img
+              src="/img/hero-night.jpg"
+              alt=""
+              width={1200}
+              height={800}
+              loading="lazy"
+            />
+          </div>
           <div className="stub-left">
             <p className="stub-eyebrow">BookMySeat e-pass · Encore ’27</p>
             <h1 className="stub-title">

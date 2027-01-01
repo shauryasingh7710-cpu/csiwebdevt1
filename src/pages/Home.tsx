@@ -3,6 +3,8 @@ import { api, errorMessage } from '../api';
 import type { EventResponse } from '../types';
 import { fmtDateTime, fmtTime, inr } from '../format';
 import { Eyebrow, Notice, useApp } from '../ui';
+import SeatMap from '../components/SeatMap';
+import { CalendarIcon, CardIcon, ClockIcon, PinIcon, QrIcon, ScanIcon, TicketIcon } from '../components/Icons';
 
 export default function HomePage() {
   const { user, navigate } = useApp();
@@ -36,8 +38,6 @@ export default function HomePage() {
   const remaining = avail?.remaining ?? 0;
   const closed = event ? Date.now() > event.startsAt : false;
   const soldOut = !closed && remaining === 0;
-  const confirmedPct = avail ? (avail.confirmedSeats / capacity) * 100 : 0;
-  const heldPct = avail ? (avail.heldSeats / capacity) * 100 : 0;
 
   const goBook = () => {
     if (!user) navigate('/login?next=/book');
@@ -62,15 +62,21 @@ export default function HomePage() {
             </p>
             <ul className="hero-facts">
               <li>
-                <span className="fact-label">Date</span>
+                <span className="fact-label">
+                  <CalendarIcon size={13} /> Date
+                </span>
                 <span className="fact-value">{event ? fmtDateTime(event.startsAt) : '20 Feb 2027'}</span>
               </li>
               <li>
-                <span className="fact-label">Doors</span>
+                <span className="fact-label">
+                  <ClockIcon size={13} /> Doors
+                </span>
                 <span className="fact-value">{event ? fmtTime(event.startsAt) : '6:30 PM IST'}</span>
               </li>
               <li>
-                <span className="fact-label">Venue</span>
+                <span className="fact-label">
+                  <PinIcon size={13} /> Venue
+                </span>
                 <span className="fact-value">{event?.venue ?? 'Main Auditorium, CSI Campus'}</span>
               </li>
             </ul>
@@ -90,7 +96,20 @@ export default function HomePage() {
             </p>
           </div>
 
-          <aside className="ticket-card" aria-label="Seat availability">
+          <div className="hero-aside">
+            <figure className="hero-photo">
+              <img
+                src="/img/hero-night.jpg"
+                alt="Crowd with raised hands facing the blue-lit Encore stage"
+                width={1200}
+                height={800}
+              />
+              <figcaption className="hero-photo-tag">
+                <span className="live-dot" aria-hidden="true" />
+                Encore ’27 · Main Auditorium
+              </figcaption>
+            </figure>
+            <aside className="ticket-card" aria-label="Seat availability">
             <div className="ticket-card-top">
               <span>Admit one · General admission</span>
               <span>No. 001–100</span>
@@ -116,10 +135,15 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <div className="seat-bar" role="img" aria-label={`${avail?.confirmedSeats ?? 0} confirmed, ${avail?.heldSeats ?? 0} on hold, ${remaining} free`}>
-                <span className="seat-bar-confirmed" style={{ width: `${confirmedPct}%` }} />
-                <span className="seat-bar-held" style={{ width: `${heldPct}%` }} />
+              <div className="seat-map-head">
+                <span>Hall map</span>
+                <span>20 seats per row</span>
               </div>
+              <SeatMap
+                confirmedSeats={avail?.confirmedSeats ?? 0}
+                heldSeats={avail?.heldSeats ?? 0}
+                capacity={capacity}
+              />
               <ul className="seat-legend">
                 <li>
                   <span className="dot dot-confirmed" aria-hidden="true" /> Booked{' '}
@@ -147,7 +171,8 @@ export default function HomePage() {
               </button>
               {error && <Notice kind="error">{error}</Notice>}
             </div>
-          </aside>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -172,7 +197,10 @@ export default function HomePage() {
           </h2>
           <ol className="steps">
             <li className="step">
-              <span className="step-num">01</span>
+              <div className="step-head">
+                <span className="step-icon"><TicketIcon size={20} /></span>
+                <span className="step-num">01</span>
+              </div>
               <h3>Reserve a seat</h3>
               <p>
                 Sign in, pick 1 to {event?.maxPerBooking ?? 4} seats and lock them for 5 minutes. The seat is
@@ -180,7 +208,10 @@ export default function HomePage() {
               </p>
             </li>
             <li className="step">
-              <span className="step-num">02</span>
+              <div className="step-head">
+                <span className="step-icon"><CardIcon size={20} /></span>
+                <span className="step-num">02</span>
+              </div>
               <h3>Pay ₹199 each</h3>
               <p>
                 Pay through Razorpay. The server checks the payment signature before it confirms anything, so a
@@ -188,7 +219,10 @@ export default function HomePage() {
               </p>
             </li>
             <li className="step">
-              <span className="step-num">03</span>
+              <div className="step-head">
+                <span className="step-icon"><QrIcon size={20} /></span>
+                <span className="step-num">03</span>
+              </div>
               <h3>Get your QR pass</h3>
               <p>
                 Your ticket appears under “My tickets” with a unique QR code. Screenshot it or keep the page
@@ -196,7 +230,10 @@ export default function HomePage() {
               </p>
             </li>
             <li className="step">
-              <span className="step-num">04</span>
+              <div className="step-head">
+                <span className="step-icon"><ScanIcon size={20} /></span>
+                <span className="step-num">04</span>
+              </div>
               <h3>Scan in at the gate</h3>
               <p>
                 The organizer scans the QR once. The same code is refused on a second scan, so a shared
@@ -244,6 +281,16 @@ export default function HomePage() {
           </div>
 
           <div className="running-order card-light">
+            <div className="ro-photo">
+              <img
+                src="/img/stage-night.jpg"
+                alt="Campus band playing on the Encore stage under blue lights"
+                width={1000}
+                height={743}
+                loading="lazy"
+              />
+              <span className="ro-photo-tag">Live on the main stage</span>
+            </div>
             <p className="ro-title">Running order</p>
             <ul>
               <li>

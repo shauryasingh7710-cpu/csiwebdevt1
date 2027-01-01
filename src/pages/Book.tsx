@@ -3,6 +3,7 @@ import { ApiError, api, errorMessage } from '../api';
 import type { Availability, Booking, EventResponse, Order } from '../types';
 import { fmtDateTime, inr, statusLabel } from '../format';
 import { Eyebrow, HoldCountdown, Notice, Spinner, useApp } from '../ui';
+import SeatMap from '../components/SeatMap';
 
 declare global {
   interface Window {
@@ -317,8 +318,6 @@ export default function BookPage() {
 
   const closed = event ? Date.now() > event.startsAt : false;
   const remaining = avail?.remaining ?? 0;
-  const confirmedPct = avail && event ? (avail.confirmedSeats / event.capacity) * 100 : 0;
-  const heldPct = avail && event ? (avail.heldSeats / event.capacity) * 100 : 0;
   const maxQty = event?.maxPerBooking ?? 4;
   const price = event?.pricePaise ?? 19900;
   const total = price * qty;
@@ -457,10 +456,15 @@ export default function BookPage() {
                   {remaining}
                   <span className="avail-of">/ {event?.capacity ?? 100}</span>
                 </p>
-                <div className="seat-bar">
-                  <span className="seat-bar-confirmed" style={{ width: `${confirmedPct}%` }} />
-                  <span className="seat-bar-held" style={{ width: `${heldPct}%` }} />
+                <div className="seat-map-head">
+                  <span>Hall map</span>
+                  <span>20 seats per row</span>
                 </div>
+                <SeatMap
+                  confirmedSeats={avail?.confirmedSeats ?? 0}
+                  heldSeats={avail?.heldSeats ?? 0}
+                  capacity={event?.capacity ?? 100}
+                />
                 <ul className="seat-legend">
                   <li>
                     <span className="dot dot-confirmed" aria-hidden="true" /> Booked <strong>{avail?.confirmedSeats ?? 0}</strong>

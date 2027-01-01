@@ -3,7 +3,6 @@
 Ticketing for **Encore ’27 — Headline Night**, the CSI Chapter annual fest headline event.
 
 - **Live app:** https://bookmyseat-b4fmg6.freebuff.site
-- **Preview build:** https://bookmyseat-b4fmg6-preview.freebuff.site
 - **Repository:** https://github.com/shauryasingh7710-cpu/csiwebdevt1
 
 100 seats. ₹199 per seat. A 5-minute hold on every reservation. One single-use QR pass per confirmed booking. No overbooking, no double entry, no silent charge without a ticket.

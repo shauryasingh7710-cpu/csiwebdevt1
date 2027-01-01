@@ -149,7 +149,7 @@ export default function BookPage() {
         description: `Encore ’27 — ${booking.quantity} seat${booking.quantity === 1 ? '' : 's'}`,
         prefill: { name: user?.name ?? '', email: user?.email ?? '' },
         notes: { booking_id: booking.id },
-        theme: { color: '#d6432b' },
+        theme: { color: '#2563eb' },
         modal: {
           ondismiss: () => {
             setNotice('Payment window closed. Your seat is still held until the countdown ends.');

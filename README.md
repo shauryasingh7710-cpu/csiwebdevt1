@@ -47,7 +47,7 @@ Ticketing for **Encore ’27 — Headline Night**, the CSI Chapter annual fest h
 
 | Layer | Choice | Reason |
 | --- | --- | --- |
-| Frontend | React 19 + Vite + TypeScript | Fast build, small bundle, no framework runtime on the server. Styling is plain CSS (poster/ink theme with Anton, DM Sans, IBM Plex Mono). |
+| Frontend | React 19 + Vite + TypeScript | Fast build, small bundle, no framework runtime on the server. Styling is plain CSS (a clean white and blue theme with DM Sans and IBM Plex Mono). |
 | API | Hono on a Cloudflare Worker | One small worker module (`dist/worker.js`) serves `/api/*` and falls through to static assets. Web Crypto is available natively for PBKDF2/HMAC/SHA-256. |
 | Database | Cloudflare D1 (SQLite) | Single-writer serialised transactions let one guarded SQL statement enforce capacity. No separate cache or lock service to go out of sync. Batches are atomic. |
 | Payments | Razorpay Orders API + Checkout + webhook (Test Mode) | Standard Razorpay flow; amount is fixed server-side on the order; verification uses the documented HMAC scheme. |

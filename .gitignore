@@ -6,3 +6,6 @@ dist/
 .env
 .DS_Store
 *.log
+
+# Local files that hold Razorpay key values before they are stored as site secrets
+.rzp-*.txt

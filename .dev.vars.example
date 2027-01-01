@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development. Leave empty to use the built-in payment simulator.
+# Razorpay Test Mode keys (Dashboard -> API Keys -> Generate Test Key)
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+# Webhook secret you set in Razorpay Dashboard -> Webhooks
+RAZORPAY_WEBHOOK_SECRET=
+# Password for the seeded organizer account (email: ORGANIZER_EMAIL or organizer@bookmyseat.in)
+ORGANIZER_PASSWORD=
+ORGANIZER_EMAIL=

@@ -1,0 +1,43 @@
+{
+  "name": "bookmyseat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BookMySeat — fair, race-free ticketing for the Encore '27 headline event.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "npm run build:client && npm run build:worker",
+    "build:client": "vite build",
+    "build:worker": "esbuild worker/index.ts --bundle --format=esm --outfile=dist/worker.js --platform=neutral --target=es2022 --log-level=warning",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "check": "npm run typecheck && npm run build",
+    "start:local": "wrangler dev --local -c wrangler.jsonc --inspector-port 9229",
+    "test:api": "node scripts/test-api.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/anton": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "hono": "^5.0.7",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.148.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  }
+}
